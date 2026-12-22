@@ -101,7 +101,7 @@ function frame(now){const dt=(now-tick)/1000;tick=now;if(CFG&&!over&&!paused)CFG
  for(const c of'wb'){const e=$('c'+c);e.style.setProperty('--c','#'+TH[c].toString(16).padStart(6,'0'));e.classList.toggle('me',c==(AI?HUM:'w'));const html=`<span><u></u>${name(c)}<em>${taken(c)}</em></span><b>${fmt(clock[c])}</b>`;if(e._h!=html)e.innerHTML=e._h=html;e.classList.toggle('low',MIN&&clock[c]<20);e.classList.toggle('on',S.turn==c&&!over)}
  for(let i=tw.length-1;i>=0;i--){const a=tw[i],k=Math.min(1,Math.max(0,(now-a.t)/550)),e=k*k*(3-2*k);a.o.position.lerpVectors(a.from,a.to,e);a.o.position.y+=Math.sin(k*Math.PI)*.9;if(k<1)spark(a.o.position.clone().setY(a.o.position.y+.3),TH[a.o.userData.c],new THREE.Vector3(rnd(.02),.01,rnd(.02)),25);else wave(a.to,TH[a.o.userData.c]);if(k==1)tw.splice(i,1)}
  for(let i=parts.length-1;i>=0;i--){const p=parts[i],u=p.userData;if(u.ring)p.scale.setScalar(1+(u.m-u.l)*.06);else{p.position.add(u.v);u.v.y-=.006;p.scale.setScalar(.3+u.l/u.m)}p.material.opacity=u.l/u.m;if(--u.l<=0){p.material.dispose();scene.remove(p);parts.splice(i,1)}}
- yaw+=(goal-yaw)*.08;intro*=.92;shake*=.9;embers.rotation.y=now*.00004;embers.position.y=Math.sin(now*.0007)*.4;
+ yaw+=(goal-yaw)*.08;intro=intro<.01?0:intro*Math.exp(-Math.min(dt,.5)*4);shake*=.9;embers.rotation.y=now*.00004;embers.position.y=Math.sin(now*.0007)*.4;
  marks.children.forEach((r,i)=>r.scale.setScalar(1+Math.sin(now*.006+i)*.09));
  objs.forEach(o=>{if(tw.some(a=>a.o==o))return;const i=(Math.round(o.position.z+3.5))*8+Math.round(o.position.x+3.5);o.position.y=i==sel?.35+Math.sin(now*.005)*.1:.05});
  tiles.forEach((t,i)=>t.material.emissive.setHex(i==hover?0x3a2a08:lastMove&&(lastMove.f==i||lastMove.t==i)?0x4a3206:0));

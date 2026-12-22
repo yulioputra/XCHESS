@@ -1,18 +1,19 @@
 // ===== grafis HD =====
 const opsi=()=>ambil('caturOpsi',{}),lin=c=>new THREE.Color(c).convertSRGBToLinear();
-R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.shadowMap.type=THREE.PCFSoftShadowMap;R.setPixelRatio(opsi().hemat?1:Math.min(devicePixelRatio,3));
+R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.82;R.shadowMap.type=THREE.PCFSoftShadowMap;R.setPixelRatio(opsi().hemat?1:Math.min(devicePixelRatio,3));
 sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-.0004;Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6});sun.intensity=1.3;scene.children.filter(o=>o.isHemisphereLight).forEach(h=>h.intensity=.35);
 {const e=new THREE.Scene();e.background=lin(0x1a2a30);[[0xffffff,0,9,0,8,1,8],[0xffd59a,-9,3,0,1,5,9],[0x9fdcff,9,3,0,1,5,9],[0xffffff,0,4,-9,6,3,1]].forEach(([c,x,y,z,w,h,d])=>{const m=new THREE.Mesh(box(w,h,d),new THREE.MeshBasicMaterial({color:c}));m.position.set(x,y,z);e.add(m)});scene.environment=new THREE.PMREMGenerator(R).fromScene(e,.04).texture}
 function marmer(dasar,urat){const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.fillStyle=dasar;g.fillRect(0,0,512,512);g.strokeStyle=urat;
  for(let i=0;i<60;i++){g.globalAlpha=Math.random()*.3;g.lineWidth=Math.random()*3;g.beginPath();let x=Math.random()*512,y=Math.random()*512;g.moveTo(x,y);for(let k=0;k<8;k++)g.lineTo(x+=Math.random()*70-20,y+=Math.random()*70-35);g.stroke()}
  const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return t}
-const TEMA_PAPAN={marmer:[['#eee6d4','#8a7a5c'],['#1f5148','#9fd0bd']],kayu:[['#e2bd85','#8a5a2b'],['#70431f','#2a1608']],obsidian:[['#b9c3c9','#56636b'],['#151b20','#56707c']]};
-function papan3d(){const t=TEMA_PAPAN[opsi().papan||'marmer'].map(a=>marmer(...a));tiles.forEach((m,i)=>m.material=new THREE.MeshPhysicalMaterial({map:t[(i%8+(i>>3))%2],roughness:.2,metalness:.05,clearcoat:1,clearcoatRoughness:.1}))}
+const TEMA_PAPAN={marmer:[['#c2ab7e','#8a7248'],['#173f36','#6fa893']],kayu:[['#d9b57e','#9a6a35'],['#6b4023','#2c170a']],obsidian:[['#b9c3c9','#56636b'],['#151b20','#56707c']]};
+function papan3d(){const t=TEMA_PAPAN[opsi().papan||'kayu'].map(a=>marmer(...a));tiles.forEach((m,i)=>m.material=new THREE.MeshPhysicalMaterial({map:t[(i%8+(i>>3))%2],roughness:.2,metalness:.05,clearcoat:1,clearcoatRoughness:.1}))}
 const emas=new THREE.MeshStandardMaterial({color:lin(0xe8b96a),metalness:1,roughness:.22});
-[[9.2,.16,.14,0,4.55],[9.2,.16,.14,0,-4.55],[.14,.16,9.2,4.55,0],[.14,.16,9.2,-4.55,0]].forEach(([w,h,d,x,z])=>scene.add(mesh(box(w,h,d),emas,x,0,z)));
-scene.add(mesh(new THREE.CylinderGeometry(7.2,7.6,.3,96),new THREE.MeshStandardMaterial({color:lin(0x0d181c),metalness:.7,roughness:.3}),0,-.62,0));
+const kayuTua=new THREE.MeshStandardMaterial({color:lin(0x3a2012),roughness:.4,metalness:.15});
+[[9.2,.16,.14,0,4.55],[9.2,.16,.14,0,-4.55],[.14,.16,9.2,4.55,0],[.14,.16,9.2,-4.55,0]].forEach(([w,h,d,x,z])=>scene.add(mesh(box(w,h,d),kayuTua,x,0,z)));
+scene.add(mesh(new THREE.CylinderGeometry(5.9,6.2,.3,96),new THREE.MeshStandardMaterial({color:lin(0x0d181c),metalness:.7,roughness:.3}),0,-.62,0));
 const TINGGI={p:.62,r:.78,n:.6,b:.95,q:1.2,k:1.32};
-piece=function(t,c){const g=new THREE.Group(),warna=+CFG?.tema?TH[c]:c=='w'?0xf3e8cf:0x161c22;
+piece=function(t,c){const g=new THREE.Group(),warna=+CFG?.tema?TH[c]:c=='w'?0xe6c68e:0x2b190e;
  const m=new THREE.MeshPhysicalMaterial({color:lin(warna),roughness:c=='w'?.22:.14,metalness:c=='w'?.08:.45,clearcoat:1,clearcoatRoughness:.08});
  const h=TINGGI[t],r={p:.3,r:.35,n:.35,b:.34,q:.38,k:.39}[t];
  const putar=(pts,mm=m)=>g.add(mesh(new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(...p)),72),mm));
@@ -28,7 +29,7 @@ piece=function(t,c){const g=new THREE.Group(),warna=+CFG?.tema?TH[c]:c=='w'?0xf3
   const o=mesh(new THREE.ExtrudeGeometry(s,{depth:.16,bevelThickness:.07,bevelSize:.045,bevelSegments:8,curveSegments:40}),m,0,h-.06,-.08);g.add(o);
   for(const z of[-.155,.155])g.add(mesh(new THREE.SphereGeometry(.028,16,12),emas,-.13,h+.62,z));
   for(let i=0;i<5;i++){const k=mesh(new THREE.ConeGeometry(.045,.17,12),emas,.2+i*.02,h+.72-i*.13,0);k.rotation.z=-1.1-i*.1;g.add(k)}
-  g.rotation.y=c=='w'?-Math.PI/2:Math.PI/2}
+  g.rotation.y=c=='w'?-Math.PI/5:Math.PI/5}
  g.userData={t,c};return g};
 // ===== efek =====
 const kilat=()=>{if(opsi().efek===false)return;const d=document.createElement('div');d.className='flash';document.body.append(d);setTimeout(()=>d.remove(),500)};
