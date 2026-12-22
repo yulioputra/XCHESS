@@ -1,0 +1,4 @@
+const C='catur-v6',F=["./", "index.html", "css/style.css", "js/nav.js", "js/app.js", "js/engine.js", "js/worker.js", "js/extra.js", "assets/icons/icon-192.png", "assets/icons/logo.png", "assets/icons/maskable-512.png", "assets/icons/apple-touch.png", "assets/icons/icon-512.png", "js/game.js", "manifest.webmanifest", "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js", "assets/slides/1.svg", "assets/slides/2.svg", "assets/slides/3.svg"];
+self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F))));
+self.addEventListener('fetch',e=>{if(e.request.method!='GET')return;e.respondWith(fetch(e.request).then(r=>{const k=r.clone();caches.open(C).then(c=>c.put(e.request,k));return r}).catch(()=>caches.match(e.request)))});
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!=C).map(n=>caches.delete(n))))));
