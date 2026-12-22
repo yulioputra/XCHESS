@@ -82,3 +82,11 @@ button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}b
 #net{position:fixed;z-index:9;top:0;left:50%;translate:-50%;background:#b5452f;color:#fff;padding:2px 14px;border-radius:0 0 10px 10px;font-size:13px}
 .chart{width:100%;height:110px;margin-top:8px}.chart line{stroke:var(--line)}.chart polyline{fill:none;stroke:var(--acc);stroke-width:2.5;vector-effect:non-scaling-stroke}
 .brand{display:flex;align-items:center;gap:10px}.brand img{width:52px;height:52px;border-radius:12px}
+.flash{position:fixed;inset:0;z-index:4;pointer-events:none;background:radial-gradient(circle,#fff6,transparent 70%);animation:flash .5s forwards}@keyframes flash{to{opacity:0}}
+#halo{display:flex;align-items:center;gap:12px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 14px}#halo>span:last-child{flex:1}#halo small{display:block;opacity:.7}.ava{font-size:40px;color:var(--acc)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid strong{display:block;font-size:30px;color:var(--acc)}
+.seg button{flex:1;border:0;background:none;color:inherit;font-size:28px;border-radius:9px;cursor:pointer}.seg button.on{background:var(--acc);color:#10201f}
+select{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:8px;font:inherit}
+.mini.win{animation:menang .7s 3;box-shadow:0 0 40px var(--acc)}@keyframes menang{50%{scale:1.04}}
+.mini.salah{animation:salah .4s}@keyframes salah{25%{translate:-10px}75%{translate:10px}}
+#bot button:disabled{opacity:.3}
