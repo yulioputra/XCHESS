@@ -1,7 +1,7 @@
 const $=i=>document.getElementById(i),Q=new URLSearchParams(location.search);
 let AI,LV,MIN,INC,TH={w:0xf4ead5,b:0x33393e,n:['Putih','Hitam']},running=false,HUM='w',CFG,hint=null;
-const name=c=>!CFG?'':AI?(c==HUM?CFG.n1:'Bot '+['Pemula','Arya','Garuda'][LV-1]):CFG[c=='w'?'n1':'n2'];
-const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;$('view').append(R.domElement);
+const name=c=>!CFG?'':AI?(c==HUM?CFG.n1:'Bot'):CFG[c=='w'?'n1':'n2'];
+let R,tanpa3d=false;try{R=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){tanpa3d=true;R={domElement:document.createElement('canvas'),shadowMap:{},setPixelRatio(){},setSize(){},render(){}}}R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;$('view').append(R.domElement);
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,.1,100);
 scene.add(new THREE.HemisphereLight(0xffffff,0x55656b,.85));
 const sun=new THREE.DirectionalLight(0xffffff,.8);sun.position.set(4,10,5);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);scene.add(sun);

@@ -15,4 +15,4 @@ function show(){let t=[0,0,0];try{t=JSON.parse(localStorage.caturStat)||t}catch(
 del.onclick=()=>{if(!confirm("Hapus semua riwayat dan statistik?"))return;try{localStorage.removeItem("catur");localStorage.removeItem("caturStat")}catch(e){}show()};
 document.getElementById('resume').hidden=!saved();
 document.getElementById('resume').onclick=()=>{const d=saved();if(d&&window.resume3d){go('game');resume3d(d)}};
-form.onsubmit=e=>{e.preventDefault();if(!window.begin3d)return alert('Mesin 3D gagal dimuat. Sambungkan internet lalu buka ulang.');go('game');begin3d(new FormData(form))};
+form.onsubmit=e=>{e.preventDefault();if(!window.begin3d)return alert(window.THREE?'Game gagal dimuat. Kirim pesan ini: '+(window.galat||'tidak diketahui'):'File three.min.js tidak ditemukan. Upload folder js/vendor ke GitHub, lalu muat ulang.');go('game');begin3d(new FormData(form))};

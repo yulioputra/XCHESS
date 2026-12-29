@@ -2,7 +2,7 @@
 const opsi=()=>ambil('caturOpsi',{}),lin=c=>new THREE.Color(c).convertSRGBToLinear();
 R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.82;R.shadowMap.type=THREE.PCFSoftShadowMap;R.setPixelRatio(opsi().hemat?1:Math.min(devicePixelRatio,3));
 sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-.0004;Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6});sun.intensity=1.3;scene.children.filter(o=>o.isHemisphereLight).forEach(h=>h.intensity=.35);
-{const e=new THREE.Scene();e.background=lin(0x1a2a30);[[0xffffff,0,9,0,8,1,8],[0xffd59a,-9,3,0,1,5,9],[0x9fdcff,9,3,0,1,5,9],[0xffffff,0,4,-9,6,3,1]].forEach(([c,x,y,z,w,h,d])=>{const m=new THREE.Mesh(box(w,h,d),new THREE.MeshBasicMaterial({color:c}));m.position.set(x,y,z);e.add(m)});scene.environment=new THREE.PMREMGenerator(R).fromScene(e,.04).texture}
+if(!tanpa3d){const e=new THREE.Scene();e.background=lin(0x1a2a30);[[0xffffff,0,9,0,8,1,8],[0xffd59a,-9,3,0,1,5,9],[0x9fdcff,9,3,0,1,5,9],[0xffffff,0,4,-9,6,3,1]].forEach(([c,x,y,z,w,h,d])=>{const m=new THREE.Mesh(box(w,h,d),new THREE.MeshBasicMaterial({color:c}));m.position.set(x,y,z);e.add(m)});scene.environment=new THREE.PMREMGenerator(R).fromScene(e,.04).texture}
 function marmer(dasar,urat){const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.fillStyle=dasar;g.fillRect(0,0,512,512);g.strokeStyle=urat;
  for(let i=0;i<60;i++){g.globalAlpha=Math.random()*.3;g.lineWidth=Math.random()*3;g.beginPath();let x=Math.random()*512,y=Math.random()*512;g.moveTo(x,y);for(let k=0;k<8;k++)g.lineTo(x+=Math.random()*70-20,y+=Math.random()*70-35);g.stroke()}
  const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return t}

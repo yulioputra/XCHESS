@@ -8,7 +8,7 @@ menu.querySelector('.sapa').innerHTML='<small>THE GRANDMASTER’S DOMAIN</small>
 const kartuN=menu.querySelector('nav.stack');kartuN.insertAdjacentHTML('beforeend','<a class="item" href="#" data-go="misi"><b>Misi</b><small>Target dan pencapaian</small></a>');
 
 // ===== arena 3D sinematik (tidak dipakai pada grafis Performa) =====
-if(!rendah){const cahaya=(g,c,o)=>{const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,blending:THREE.AdditiveBlending,depthWrite:false,side:2}));scene.add(m);return m};
+if(mutu=='tinggi'){const cahaya=(g,c,o)=>{const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,blending:THREE.AdditiveBlending,depthWrite:false,side:2}));scene.add(m);return m};
  const cincin=[[6.3,.022,0x9a7436,.6],[6.75,.01,0x3f6f64,.6],[7.3,.007,0x8a6a34,.35]].map(([r,t,c,o])=>{const m=cahaya(new THREE.TorusGeometry(r,t,8,160,Math.PI*1.7),c,o);m.rotation.x=Math.PI/2;m.position.y=-.45;return m});
  const n=260,pos=new Float32Array(n*3).map((_,i)=>i%3==1?Math.random()*5:(Math.random()-.5)*13),g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));
  const debu=new THREE.Points(g,new THREE.PointsMaterial({color:0xffd28a,size:.05,transparent:true,opacity:.75,blending:THREE.AdditiveBlending,depthWrite:false}));scene.add(debu);
